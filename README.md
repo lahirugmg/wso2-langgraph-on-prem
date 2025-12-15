@@ -86,6 +86,33 @@ Set `OPENAI_API_KEY` plus optional `OPENAI_MODEL`/`OPENAI_BASE_URL` to enable th
    -d '{"user_id":"dr_patel","patient_id":"12873","question":"Add-on to metformin..."}'`
 4. Verify the JSON response contains a `plan_card.recommendation` recommending an SGLT2 inhibitor and two local trial matches.
 
+## API Manager
+The API Manager provides a unified interface for managing and monitoring APIs. It allows for the creation, publishing, and consumption of APIs with built-in analytics and security features.
+
+This sample uses WSO2 API Manager **4.6.0 (Update 5)**. To run an API Manager locally for this demo, download the WSO2 API Manager 4.6.0 (Update 5) distribution from WSO2 and extract it into the `api-manager` directory at the repository root.
+
+Example (after downloading the ZIP file):
+
+```bash
+mkdir -p api-manager
+# replace the path below with the actual downloaded ZIP file
+unzip /path/to/wso2am-4.6.0-update5.zip -d api-manager
+```
+
+Start the API Manager (Linux/macOS):
+
+```bash
+# adjust the extracted folder name if necessary
+./api-manager/wso2am-4.6.0/bin/wso2server.sh
+```
+
+After the API Manager is running, update any required endpoint values in your `.env` files (for example `API_MANAGER_BASE_URL`, `API_MANAGER_OPENAI_PROXY_URL`, and `MCP_GATEWAY_TOKEN_ENDPOINT`) so the agents can use the gateway for OAuth2 and LLM egress.
+
+### Key Features
+- **API Gateway**: Acts as a single entry point for all API requests, providing routing, load balancing, and security.
+- **Analytics**: Offers insights into API usage, performance, and error rates.
+- **Security**: Supports OAuth2, API keys, and other authentication mechanisms to secure APIs.
+
 For ad-hoc checks, run `python care-plan-agent/simple_langgraph.py` to confirm the sample LangGraph loop still operates.
 
 ## Start / Stop everything with scripts
